@@ -2,16 +2,16 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { RevealText, ParallaxText } from "@/components/ui/animated-text";
+import { RevealText } from "@/components/ui/animated-text";
 
 interface Props { lang: "en" | "id" }
 
 const categories = [
   { en: "Languages",      id: "Bahasa",         items: ["PHP", "JavaScript", "TypeScript", "Python", "Java", "C", "Perl", "Dart", "HTML/CSS"] },
-  { en: "Frameworks",     id: "Framework",      items: ["Laravel", "Next.js", "React", "Node.js", "Django", "Flutter", "Socket.io"] },
-  { en: "Infrastructure", id: "Infrastruktur",  items: ["Linux", "Docker", "Nginx", "Apache", "Proxmox", "Server Migration"] },
+  { en: "Frameworks",     id: "Framework",      items: ["Laravel", "Next.js", "React", "Node.js", "Django", "Flask", "FastAPI", "Flutter", "Socket.io"] },
+  { en: "Infrastructure", id: "Infrastruktur",  items: ["Linux", "Docker", "Nginx", "Apache", "Proxmox", "Debian", "LXC", "Portainer", "Nginx Proxy Manager", "Cloudflare Tunnel", "Uptime Kuma"] },
   { en: "Networking",     id: "Jaringan",       items: ["Mikrotik", "Wireguard", "VLAN", "pfSense", "TCP/IP"] },
-  { en: "Databases",      id: "Basis Data",     items: ["MySQL", "PostgreSQL", "Redis", "SQLite"] },
+  { en: "Databases",      id: "Basis Data",     items: ["MySQL", "PostgreSQL", "MongoDB", "Redis", "SQLite"] },
   { en: "Tools & Other",  id: "Alat & Lainnya", items: ["Git", "VS Code", "Postman", "GitHub Actions", "Filament"] },
 ];
 
@@ -83,11 +83,11 @@ export default function Stack({ lang }: Props) {
           </p>
           <div className="flex flex-wrap gap-2">
             {[
-              "Magang PT Universal Big Data",
-              "Mentor Bootcamp LKS JATIM 2024",
-              "Freelance Teknisi WiFi · zaha.net",
-              "kliniksintak — jasa joki coding",
-              "Homelab · Mini PC + Proxmox",
+               "Software Developer Intern · UBIG",
+              "Project Manager · SIPRESPRO",
+              lang === "id" ? "Mentor · SMK PGRI 05 Jember" : "Student mentor · SMK PGRI 05 Jember",
+              lang === "id" ? "Juara 3 · TIF Exhibition" : "Third place · TIF Exhibition",
+              "Homelab · Proxmox",
             ].map((item) => (
               <span key={item} className="text-xs font-mono px-3 py-1.5 rounded-full border transition-colors cursor-default"
                 style={{ borderColor: "var(--border)", color: "var(--muted-foreground)", background: "var(--muted)" }}>

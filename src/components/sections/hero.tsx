@@ -45,19 +45,19 @@ export default function Hero({ lang }: Props) {
           className="mb-6 text-[10px] md:text-[11px] uppercase tracking-[0.35em]"
           style={{ color: "var(--muted-foreground)" }}
         >
-          Backend • Infrastructure • Networking • Systems
+          {lang === "id" ? "Infrastruktur • Linux • Homelab" : "Infrastructure • Linux • Homelab"}
         </motion.div>
 
         {/* Main headline */}
         <h1 className="font-semibold leading-[1.08] tracking-tight text-4xl md:text-5xl lg:text-[4.5rem]" style={{ color: "var(--foreground)" }}>
-          <RevealText text={lang === "id" ? "MEMBANGUN &" : "I BUILD AND"} delay={0.2} />
+          <RevealText text={lang === "id" ? "PENGEMBANG" : "SOFTWARE"} delay={0.2} />
           {" "}
-          <RevealText text={lang === "id" ? "MERUSAK" : "BREAK"} delay={0.45} />
+          <RevealText text={lang === "id" ? "APLIKASI" : "DEVELOPER"} delay={0.45} />
           <br />
           <span style={{ color: "var(--muted-foreground)" }}>
-            <RevealText text={lang === "id" ? "HINGGA MASUK" : "UNTIL IT"} delay={0.65} />
+            <RevealText text={"WEB &"} delay={0.65} />
             {" "}
-            <RevealText text={lang === "id" ? "AKAL" : "MAKES SENSE"} delay={0.85} />
+            <RevealText text={"MOBILE"} delay={0.85} />
           </span>
         </h1>
 
@@ -81,8 +81,8 @@ export default function Hero({ lang }: Props) {
           style={{ color: "var(--muted-foreground)" }}
         >
           {lang === "id"
-            ? "Mahasiswa D4 Teknik Informatika Polije, backend engineer, dan teknisi yang lebih suka paham sistem dari dalam daripada sekadar memakainya."
-            : "D4 Informatics student at Polije, backend engineer, and a technician who'd rather understand systems from the inside than just use them."}
+            ? "Saya mengembangkan aplikasi web dan mobile serta mengelola infrastruktur Linux untuk menjalankannya. Berbasis di Jember, Jawa Timur."
+            : "I develop web and mobile applications and manage the Linux infrastructure they run on. Based in Jember, East Java."}
         </motion.p>
 
         {/* CTAs */}

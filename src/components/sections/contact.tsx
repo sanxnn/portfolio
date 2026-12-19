@@ -3,16 +3,16 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { RevealText, BoldReveal, ParallaxText } from "@/components/ui/animated-text";
+import { BoldReveal, ParallaxText } from "@/components/ui/animated-text";
 import ParticleGrid from "@/components/ui/particle-grid";
 
 interface Props { lang: "en" | "id" }
 
 const links = [
   { label: "GitHub",      href: "https://github.com/sanxnn",        desc_en: "Source code & projects", desc_id: "Kode & proyek" },
-  { label: "LinkedIn",    href: "https://linkedin.com",              desc_en: "Professional network",   desc_id: "Jaringan profesional" },
-  { label: "kliniksintak",href: "https://kliniksintak.com",          desc_en: "Coding help service",    desc_id: "Jasa joki coding" },
-  { label: "Email",       href: "mailto:hasan@example.com",         desc_en: "Direct contact",         desc_id: "Kontak langsung" },
+  { label: "LinkedIn",    href: "https://www.linkedin.com/in/sanxnn/",              desc_en: "Professional network",   desc_id: "Jaringan profesional" },
+  { label: "Website",     href: "https://sanxnn.my.id",              desc_en: "Personal website",       desc_id: "Situs pribadi" },
+  { label: "Email",       href: "mailto:sanxnn@outlook.com",         desc_en: "Direct contact",         desc_id: "Kontak langsung" },
 ];
 
 export default function Contact({ lang }: Props) {
@@ -37,8 +37,8 @@ export default function Contact({ lang }: Props) {
               style={{ color: "var(--foreground)" }}>
               <BoldReveal text={
                 lang === "id"
-                  ? "Ada **proyek?** Mau ngobrol soal **sistem** atau sekadar **kenalan?**"
-                  : "Have a **project?** Want to talk **systems** or just **say hi?**"
+                  ? "Mari bahas **proyek** atau **peluang kerja** Anda."
+                  : "Let’s discuss your **project** or **job opportunity**."
               } />
             </h2>
           </ParallaxText>
@@ -49,8 +49,8 @@ export default function Contact({ lang }: Props) {
           className="text-sm leading-relaxed max-w-md mb-14"
           style={{ color: "var(--muted-foreground)" }}>
           {lang === "id"
-            ? "Terbuka untuk kolaborasi, proyek freelance, diskusi teknis, atau sekadar kenalan. Jember-based, remote-friendly."
-            : "Open to collaborations, freelance work, technical discussions, or just saying hi. Jember-based, remote-friendly."}
+            ? "Saya terbuka untuk pekerjaan, magang, proyek freelance, dan kolaborasi."
+            : "I’m open to jobs, internships, freelance projects, and collaborations."}
         </motion.p>
 
         {/* Links grid */}
@@ -91,7 +91,7 @@ export default function Contact({ lang }: Props) {
           </div>
           <div className="flex items-center gap-6">
             <span className="text-[10px] font-mono uppercase tracking-widest" style={{ color: "var(--muted-foreground)" }}>
-              Jember, East Java 🇮🇩
+              {lang === "id" ? "Jember, Jawa Timur" : "Jember, East Java"} 🇮🇩
             </span>
             <span className="text-[10px] font-mono" style={{ color: "var(--muted-foreground)" }}>
               © {new Date().getFullYear()}

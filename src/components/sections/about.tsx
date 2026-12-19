@@ -11,43 +11,36 @@ const timeline = [
     year: "2025 — now", type: "edu",
     role_en: "D4 Informatics · Politeknik Negeri Jember",
     role_id: "D4 Teknik Informatika · Politeknik Negeri Jember",
-    items_en: ["siprespro — attendance system", "url-lookup — WHOIS tools", "perpus-jti — library management", "company profile HMJTI"],
-    items_id: ["siprespro — sistem presensi", "url-lookup — tools WHOIS", "perpus-jti — manajemen perpus", "company profile HMJTI"],
+    items_en: ["SIPRESPRO · Project manager and backend developer", "BRK · Web and mobile development", "Third place · TIF Exhibition"],
+    items_id: ["SIPRESPRO · Manajer proyek dan pengembang backend", "BRK · Pengembangan web dan mobile", "Juara 3 · TIF Exhibition"],
+  },
+  {
+    year: "2025 — now", type: "project",
+    role_en: "Shared homelab · Linux infrastructure",
+    role_id: "Homelab bersama · Infrastruktur Linux",
+    items_en: ["Built a Proxmox server with a friend and configured a Debian 12 LXC container.", "I run SIPRESPRO and BRK in Docker and monitor availability with Uptime Kuma."],
+    items_id: ["Bersama seorang teman, saya membangun server Proxmox dan menyiapkan kontainer LXC Debian 12.", "Saya menjalankan SIPRESPRO dan BRK di Docker serta memantau ketersediaannya dengan Uptime Kuma."],
   },
   {
     year: "Apr — Sep 2024", type: "work",
-    role_en: "Intern · PT Universal Big Data, Malang",
-    role_id: "Magang · PT Universal Big Data, Malang",
-    items_en: ["eschool.ac.id — school platform", "nobox.ai — AI platform", "masjidina.com — mosque management"],
-    items_id: ["eschool.ac.id — platform sekolah", "nobox.ai — platform AI", "masjidina.com — manajemen masjid"],
+    role_en: "Software Developer Intern · PT Universal Big Data, Malang",
+    role_id: "Magang Pengembang Perangkat Lunak · PT Universal Big Data, Malang",
+    items_en: ["Developed and tested Eschool features with the team.", "Configured servers and deployed applications."],
+    items_id: ["Mengembangkan dan menguji fitur Eschool bersama tim.", "Mengonfigurasi server dan melakukan deployment aplikasi."],
   },
   {
-    year: "2024 — now", type: "work",
-    role_en: "Freelance WiFi Technician · zaha.net, Balung Lor",
-    role_id: "Teknisi WiFi Freelance · zaha.net, Balung Lor",
-    items_en: ["Field technician & server setup", "Network infrastructure management"],
-    items_id: ["Teknisi lapangan & setup server", "Manajemen infrastruktur jaringan"],
-  },
-  {
-    year: "2025 — now", type: "work",
-    role_en: "Founder · kliniksintak (coding help service)",
-    role_id: "Pendiri · kliniksintak (jasa joki coding)",
-    items_en: ["Running a student coding assistance service"],
-    items_id: ["Menjalankan jasa bantuan coding untuk mahasiswa"],
-  },
-  {
-    year: "2023 — 2025", type: "edu",
-    role_en: "RPL · SMK PGRI 05 Jember",
-    role_id: "RPL · SMK PGRI 05 Jember",
-    items_en: ["E-PERPUS · e-point · IT-Show", "API kasir · mini gallery · PPDB", "Prima Hotel · Prima Qur'an (Flutter)"],
-    items_id: ["E-PERPUS · e-point · IT-Show", "API kasir · mini gallery · PPDB", "Prima Hotel · Prima Qur'an (Flutter)"],
+    year: "2022 — 2025", type: "edu",
+    role_en: "Software Engineering · SMK PGRI 05 Jember",
+    role_id: "Rekayasa Perangkat Lunak · SMK PGRI 05 Jember",
+    items_en: ["Developed web and mobile applications with Laravel and Flutter.", "Assisted teachers in the computer lab and mentored junior students."],
+    items_id: ["Mengembangkan aplikasi web dan mobile dengan Laravel dan Flutter.", "Mendampingi guru di laboratorium komputer dan membimbing adik kelas."],
   },
 ];
 
 const stats = [
-  { value: "3+", en: "Years Active", id: "Tahun Aktif" },
-  { value: "20+", en: "Projects", id: "Proyek" },
-  { value: "15+", en: "Technologies", id: "Teknologi" },
+  { value: "6", en: "Months as an intern", id: "Bulan magang" },
+  { value: "4", en: "SIPRESPRO team members", id: "Anggota tim SIPRESPRO" },
+  { value: "3", en: "TIF Exhibition rank", id: "Peringkat TIF Exhibition" },
 ];
 
 export default function About({ lang }: Props) {
@@ -82,8 +75,8 @@ export default function About({ lang }: Props) {
             <div className="text-2xl md:text-3xl leading-[1.55] font-light">
               <BoldReveal text={
                 lang === "id"
-                  ? "Alias **sanxnn.** Saya **membangun sistem backend,** mengelola **infrastruktur server,** dan senang menggali hal-hal teknis sampai ke **akarnya.** Jember-based, **remote-friendly.**"
-                  : "Known as **sanxnn.** I **build backend systems,** manage **server infrastructure,** and enjoy digging into technical things down to the **roots.** Jember-based, **remote-friendly.**"
+                  ? "Saya **Muhammad Hasan Al Bukhori**, mahasiswa D4 Teknik Informatika di **Politeknik Negeri Jember**. Fokus saya mencakup **pengembangan backend**, perancangan basis data, dan pengelolaan aplikasi di **server Linux**."
+                  : "I’m **Muhammad Hasan Al Bukhori**, a D4 Informatics student at **Politeknik Negeri Jember**. I focus on **backend development**, database design, and running applications on **Linux servers**."
               } />
             </div>
           </ParallaxText>
@@ -140,14 +133,14 @@ export default function About({ lang }: Props) {
 
                 <div className="grid md:grid-cols-[200px_1fr] gap-4 md:gap-10">
                   <div className="pt-0.5">
-                    <span className="text-[10px] font-mono block mb-2" style={{ color: "var(--muted-foreground)" }}>{t.year}</span>
+                    <span className="text-[10px] font-mono block mb-2" style={{ color: "var(--muted-foreground)" }}>{t.year.replace("now", lang === "id" ? "sekarang" : "present")}</span>
                     <span className="text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full border"
                       style={{
                         borderColor: "var(--border)",
                         color: t.type === "edu" ? "var(--foreground)" : "var(--muted-foreground)",
                         background: t.type === "edu" ? "var(--muted)" : "transparent",
                       }}>
-                      {t.type === "edu" ? (lang === "id" ? "Pendidikan" : "Education") : (lang === "id" ? "Kerja" : "Work")}
+                      {t.type === "edu" ? (lang === "id" ? "Pendidikan" : "Education") : t.type === "project" ? (lang === "id" ? "Proyek" : "Project") : (lang === "id" ? "Kerja" : "Work")}
                     </span>
                   </div>
                   <div>
@@ -179,7 +172,7 @@ export default function About({ lang }: Props) {
             {lang === "id" ? "Proyek Sampingan" : "Side Projects"}
           </p>
           <div className="flex flex-wrap gap-2">
-            {["sanxnn-bot (WA Bot)", "uptime-server (monitoring)", "IOT Smart Door Lock", "herolabs (tools collection)", "Mini Server + Proxmox"].map((item) => (
+            {["sanxnn-bot (WA Bot)", "uptime-server (monitoring)", "IOT Smart Door Lock", "herolabs (tools collection)", "OpenAPI sanxnn", "OmniRoute"].map((item) => (
               <span key={item} className="text-xs font-mono px-3 py-1.5 rounded-full border transition-colors hover:border-zinc-400 cursor-default"
                 style={{ borderColor: "var(--border)", color: "var(--muted-foreground)", background: "var(--muted)" }}>
                 {item}

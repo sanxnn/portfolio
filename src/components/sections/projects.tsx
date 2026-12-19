@@ -12,13 +12,16 @@ const groups = [
     org: "Politeknik Negeri Jember",
     period: "2025 — sekarang",
     type_en: "Higher Education", type_id: "Pendidikan Tinggi",
-    desc_en: "Current studies in D4 Informatics — building systems for real campus needs.",
-    desc_id: "Studi D4 Teknik Informatika — membangun sistem untuk kebutuhan nyata kampus.",
+    desc_en: "Team projects in web and mobile development.",
+    desc_id: "Proyek pengembangan aplikasi web dan mobile bersama tim.",
     accent: "#18181b",
     projects: [
-      { title: "siprespro", stack: ["Laravel", "MySQL", "Tailwind"],
-        en: "Attendance system — real-time presence tracking with role-based access control.",
-        id: "Sistem presensi — tracking kehadiran real-time dengan kontrol akses berbasis role." },
+      { title: "SIPRESPRO", stack: ["Laravel"], demo: "https://siprespro.sanxnn.my.id", repo: "https://github.com/sanxnn/siprespro",
+        en: "In 2025, I led a team of four, designed the database schema and developed the backend for this attendance web app.",
+        id: "Pada 2025, saya memimpin tim beranggotakan empat orang, merancang ERD, dan mengembangkan backend aplikasi presensi berbasis web." },
+      { title: "BRK · Batik Rubung Kuning", stack: ["Laravel", "Flutter", "API"], demo: "https://batikrubungkuning.sanxnn.my.id",
+        en: "A team project connecting web and mobile applications through an API.",
+        id: "Proyek tim yang menghubungkan aplikasi web dan mobile melalui API." },
       { title: "url-lookup", stack: ["Node.js", "React"],
         en: "WHOIS lookup tool — domain, IP, and DNS query in one interface.",
         id: "Tools WHOIS lookup — query domain, IP, dan DNS dalam satu interface." },
@@ -34,27 +37,24 @@ const groups = [
     org: "PT Universal Big Data",
     period: "Apr — Sep 2024",
     type_en: "Internship · Malang", type_id: "Magang · Malang",
-    desc_en: "6-month internship working on production-grade platforms — backend, infra, deployment.",
-    desc_id: "Magang 6 bulan mengerjakan platform production — backend, infrastruktur, deployment.",
+    desc_en: "Six months on site in Malang as a Software Developer Intern.",
+    desc_id: "Magang selama enam bulan di kantor Malang sebagai Software Developer Intern.",
     accent: "#27272a",
     projects: [
-      { title: "eschool.ac.id", stack: ["PHP", "MySQL", "Linux"],
-        en: "School management platform — backend systems and server infrastructure.",
-        id: "Platform manajemen sekolah — sistem backend dan infrastruktur server." },
-      { title: "nobox.ai", stack: ["Python", "Docker", "Nginx"],
-        en: "AI platform — backend architecture and deployment pipeline contribution.",
-        id: "Platform AI — kontribusi ke arsitektur backend dan pipeline deployment." },
-      { title: "masjidina.com", stack: ["Laravel", "MySQL"],
-        en: "Mosque management — prayer schedules, events, and community announcements.",
-        id: "Manajemen masjid — jadwal sholat, acara, dan pengumuman komunitas." },
+      { title: "Eschool", stack: ["Laravel", "Flutter", "API"],
+        en: "I developed and tested features, visited schools to collect data and explained how the application would be used.",
+        id: "Saya mengembangkan dan menguji fitur, mengunjungi sekolah untuk mengumpulkan data, serta menjelaskan tujuan aplikasi." },
+      { title: "Nobox.ai", stack: ["Marketing"],
+        en: "I helped the marketing team follow up with prospective customers.",
+        id: "Saya membantu tim pemasaran menindaklanjuti komunikasi dengan calon pelanggan." },
     ],
   },
   {
     org: "SMK PGRI 05 Jember",
-    period: "2023 — 2025",
+    period: "2022 — 2025",
     type_en: "Vocational School · RPL", type_id: "SMK · Rekayasa Perangkat Lunak",
-    desc_en: "8 projects across web, mobile, and desktop — from library systems to Flutter apps.",
-    desc_id: "8 proyek mencakup web, mobile, dan desktop — dari sistem perpus hingga aplikasi Flutter.",
+    desc_en: "Individual and team projects in software engineering.",
+    desc_id: "Proyek individu dan tim selama belajar Rekayasa Perangkat Lunak.",
     accent: "#3f3f46",
     projects: [
       { title: "E-PERPUS", stack: ["PHP", "MySQL", "Bootstrap"],
@@ -63,15 +63,18 @@ const groups = [
       { title: "e-point", stack: ["Laravel", "MySQL"],
         en: "Student violation tracking — point system for school discipline management.",
         id: "Tracking pelanggaran siswa — sistem poin untuk manajemen kedisiplinan sekolah." },
-      { title: "Prima Hotel", stack: ["Laravel", "Tailwind"],
-        en: "Hotel landing page + room reservation system — client project.",
-        id: "Landing page hotel + sistem reservasi kamar — proyek klien." },
+      { title: "Hotel Prima", stack: ["Laravel"],
+        en: "I built the frontend and backend of a hotel reservation website.",
+        id: "Saya mengembangkan frontend dan backend situs reservasi hotel secara mandiri." },
+      { title: "E-Gallery", stack: ["Laravel"],
+        en: "A web gallery I developed independently, from the interface to the backend.",
+        id: "Galeri web yang saya kembangkan secara mandiri dari antarmuka hingga backend." },
       { title: "PPDB SMK PGRI 05", stack: ["PHP", "MySQL"],
         en: "New student admissions — registration, document upload, selection flow.",
         id: "PPDB — registrasi, upload dokumen, alur seleksi penerimaan siswa baru." },
-      { title: "Prima Qur'an", stack: ["Flutter", "Dart"],
-        en: "Qur'an reading app — surah list, ayat display, audio murottal playback.",
-        id: "Aplikasi baca Qur'an — daftar surah, tampilan ayat, audio murottal." },
+      { title: "Prima Quran", stack: ["Flutter", "API"],
+        en: "A mobile Quran and prayer app developed with a team.",
+        id: "Aplikasi mobile Al-Qur’an dan doa yang dikembangkan bersama tim." },
       { title: "IT-Show", stack: ["HTML", "CSS", "JS"],
         en: "Company profile for IT training — responsive and animated landing page.",
         id: "Company profile pelatihan IT — landing page responsif dan animasi." },
@@ -92,7 +95,7 @@ function GroupSection({ group, lang }: { group: typeof groups[0]; lang: "en" | "
           transition={{ duration: 0.6 }}
         >
           <span className="text-[10px] font-mono mb-3 block" style={{ color: "var(--muted-foreground)" }}>
-            {group.period}
+            {group.period.replace("sekarang", lang === "id" ? "sekarang" : "present")}
           </span>
           <span className="text-[9px] uppercase tracking-widest px-2.5 py-1 rounded-full border mb-4 inline-block"
             style={{ borderColor: "var(--border)", color: "var(--muted-foreground)" }}>
@@ -160,7 +163,8 @@ function GroupSection({ group, lang }: { group: typeof groups[0]; lang: "en" | "
               <div className="flex items-center gap-3 mb-1.5">
                 <span className="text-sm font-mono font-medium transition-colors"
                   style={{ color: "var(--foreground)" }}>
-                  {p.title}
+                  {p.demo ? <a href={p.demo} target="_blank" rel="noopener noreferrer">{p.title} ↗</a> : p.title}
+                  {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer"> · GitHub</a>}
                 </span>
               </div>
               <p className="text-xs leading-relaxed mb-2.5 max-w-xl" style={{ color: "var(--muted-foreground)" }}>
@@ -209,7 +213,7 @@ export default function Projects({ lang }: Props) {
 
         <div className="mb-20">
           <h2 className="text-3xl md:text-4xl font-semibold tracking-tight" style={{ color: "var(--foreground)" }}>
-            <RevealText text={lang === "id" ? "Yang sudah dibuat." : "Things I've built."} delay={0.1} />
+            <RevealText text={lang === "id" ? "Proyek pilihan." : "Selected projects."} delay={0.1} />
           </h2>
         </div>
 

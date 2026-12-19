@@ -7,10 +7,10 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 
 export const metadata: Metadata = {
   title: "sanxnn — Muhammad Hasan Al Bukhori",
-  description: "Backend, Infrastructure, Networking & Systems Engineer",
+  description: "Software developer based in Jember, East Java. Web and mobile applications, backend development, and Linux infrastructure.",
   openGraph: {
     title: "sanxnn",
-    description: "Backend, Infrastructure, Networking & Systems Engineer",
+    description: "Software developer based in Jember, East Java. Web and mobile applications, backend development, and Linux infrastructure.",
     type: "website",
   },
 };
